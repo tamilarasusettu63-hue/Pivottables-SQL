@@ -1,0 +1,48 @@
+-- Q1. SELECT + WHERE: which orders are worth more than 700 INR?
+order_id | product      | quantity | amount
+---------+--------------+----------+-------
+104      | Backpack     | 2        | 1598  
+105      | Water Bottle | 4        | 796   
+110      | Backpack     | 1        | 799   
+111      | USB Drive    | 3        | 897   
+112      | Backpack     | 1        | 799   
+113      | Desk Lamp    | 3        | 1050  
+115      | Backpack     | 2        | 1598  
+120      | Backpack     | 1        | 799   
+
+-- Q2. GROUP BY: how many orders and how much revenue per product?
+product      | total_orders | revenue | avg_order_value
+-------------+--------------+---------+----------------
+Backpack     | 5            | 5593    | 1118.6         
+Desk Lamp    | 4            | 2450    | 612.5          
+USB Drive    | 3            | 1794    | 598.0          
+Water Bottle | 3            | 1592    | 530.7          
+Notebook     | 3            | 720     | 240.0          
+Pen Pack     | 2            | 320     | 160.0          
+
+-- Q3. JOIN: show customer name and city with each order
+order_id | name         | city      | product      | amount
+---------+--------------+-----------+--------------+-------
+101      | John Smith   | Chennai   | Notebook     | 135   
+102      | Priya Nair   | Kochi     | Desk Lamp    | 350   
+103      | Arun Kumar   | Chennai   | Pen Pack     | 200   
+104      | Mary Johnson | Mumbai    | Backpack     | 1598  
+105      | Rahul Sharma | Delhi     | Water Bottle | 796   
+106      | Anita Desai  | Mumbai    | USB Drive    | 598   
+107      | David Lee    | Chennai   | Notebook     | 225   
+108      | Sneha Reddy  | Hyderabad | Desk Lamp    | 700   
+
+-- Q4. ORDER BY + LIMIT: top 3 customers by total spend
+name         | city    | total_spent
+-------------+---------+------------
+Mary Johnson | Mumbai  | 2648       
+Priya Nair   | Kochi   | 1948       
+John Smith   | Chennai | 1831       
+
+-- Q5. CTE (WITH): customers who spent more than the average customer
+name         | city    | total_spent
+-------------+---------+------------
+Mary Johnson | Mumbai  | 2648       
+Priya Nair   | Kochi   | 1948       
+John Smith   | Chennai | 1831       
+Meera Iyer   | Kochi   | 1396       
